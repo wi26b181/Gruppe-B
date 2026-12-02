@@ -1,6 +1,7 @@
 # QuizParty Arena – Interaktives Live-Quiz (Gruppe B)
 
-**Autorin:** Emily Nguyen (Gruppe B)
+**Autor:innen:** Amelie Dopplinger, Eva Fink, Mahmoud Ibrahim, Emily Nguyen
+
 **Kurs:** Strukturierte Programmierung (BWI-BB-1-WS2026-STPRO-DE), FH Technikum Wien
 
 ## Projektbeschreibung
