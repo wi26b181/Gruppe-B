@@ -1,60 +1,32 @@
-# Agents
+# agents.md – Anleitung für KI-Coding-Agenten
 
-## Project Overview
+Diese Datei erklärt KI-Agenten (z. B. Claude Code, GitHub Copilot, Cursor), wie sie in diesem Projekt arbeiten sollen.
 
-This project is an interactive multiplayer quiz application built with Node.js, Express and Socket.IO.
+## Projekt in einem Satz
 
-The application allows multiple players to join a quiz room, answer questions in real time and compete for points.
+Mehrspieler-Live-Quiz im Browser mit Node.js, Express und Socket.IO. Details: siehe `readme.md`, Funktionen: siehe `features.md`.
 
-## Basic Instructions
+## Starten und Testen
 
-1. Keep the existing project structure.
+- Pakete installieren: `npm install`
+- Server starten: `npm start` → http://localhost:3000
+- Es gibt keine automatischen Tests. Änderungen manuell testen: einen Raum als Host eröffnen, in einem zweiten Tab (oder privaten Fenster) beitreten und ein komplettes Spiel durchspielen.
 
-2. Do not remove or break existing quiz functionality.
+## Wichtige Dateien
 
-3. Keep the server-side game logic in `server.js`.
+- `server.js` – gesamte Spiellogik (Räume, Fragen, Timer, Punkte, Rangliste)
+- `public/index.html` – gesamte Oberfläche inkl. CSS und Client-JavaScript in einer Datei
+- `quizData.json` – Fragen im Format `{ "text": "...", "answers": ["A","B","C","D"], "correct": 1 }` (`correct` beginnt bei 0)
+- `readData.js` – liest `quizData.json` ein
 
-4. Keep the quiz questions and answers in `quizData.json`.
+## Regeln
 
-5. Keep the data-reading logic in `readData.js`.
-
-6. Keep the website files inside the `public` folder.
-
-7. Use Socket.IO for real-time communication between the server and the players.
-
-8. Keep the maximum number of questions per game at 7 unless this is intentionally changed.
-
-9. Keep the existing scoring system unless a change is specifically required.
-
-10. Test changes before committing them to the repository.
-
-11. Keep the code readable and use clear variable and function names.
-
-12. Do not remove existing features when adding new features.
-
-13. Update `features.md` when a major new feature is added.
-
-14. Update `README.md` if the project setup or usage instructions change.
-
-15. Do not commit passwords, API keys, tokens or other private information.
-
-16. When changing the Socket.IO events, make sure the corresponding client-side and server-side code are updated.
-
-17. Keep the project compatible with the existing `package.json` dependencies.
-
-## Project Structure
-
-The expected project structure is:
-
-```text
-Gruppe-B/
-├── README.md
-├── features.md
-├── agents.md
-├── package.json
-├── quizData.json
-├── readData.js
-├── server.js
-└── public/
-    └── index.html
-```
+1. **Sprache:** Alle Texte in der Oberfläche und alle Code-Kommentare auf Deutsch schreiben.
+2. **Der Server entscheidet:** Punkte, richtige Antworten und der Spielablauf werden nur in `server.js` berechnet, nie im Browser.
+3. **Socket-Events nicht umbenennen,** ohne Server und Client gemeinsam anzupassen. Verwendete Events:
+   - Client → Server: `create-room`, `join-room`, `start-game`, `submit-answer`
+   - Server → Client: `room-created`, `joined-room`, `players-updated`, `game-started`, `new-question`, `answer-result`, `question-finished`, `game-finished`, `error-message`
+4. **Kleine Änderungen:** Nur das ändern, worum gebeten wurde. Keine neuen Frameworks (kein React o. Ä.) und keine neuen npm-Pakete ohne Rückfrage.
+5. **Einfacher Code:** Das ist ein Projekt aus dem ersten Semester – lesbarer, gut kommentierter Code ist wichtiger als besonders kurzer Code.
+6. **Keine Geheimnisse und kein `node_modules`** ins Repository einchecken.
+7. Nach jeder Änderung prüfen, dass `npm start` ohne Fehler läuft und ein Spiel bis zur Siegerehrung funktioniert.

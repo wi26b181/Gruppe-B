@@ -1,40 +1,20 @@
-# Features
+# Features – QuizParty Arena
 
-1. **Erstellung eines Quiz-Raums**  
-   Die Spielleitung kann einen neuen Quiz-Raum erstellen. Dabei wird automatisch ein eindeutiger Spielcode generiert.
-
-2. **Beitritt über einen Spielcode**  
-   Spieler können einem bestehenden Quiz-Raum mit einem Spielcode und einem Benutzernamen beitreten.
-
-3. **Mehrere Spieler gleichzeitig**  
-   Mehrere Spieler können gleichzeitig an einem Quiz teilnehmen.
-
-4. **Echtzeit-Kommunikation**  
-   Die Kommunikation zwischen Server und Spielern erfolgt in Echtzeit über Socket.IO.
-
-5. **Anzeige von Quizfragen**  
-   Den Spielern werden Fragen mit mehreren Antwortmöglichkeiten angezeigt.
-
-6. **Zeitlimit pro Frage**  
-   Für jede Frage steht ein begrenztes Zeitfenster zur Verfügung. Das aktuelle Zeitlimit beträgt 15 Sekunden.
-
-7. **Zeitabhängige Punktevergabe**  
-   Eine richtige Antwort bringt Punkte. Je schneller ein Spieler richtig antwortet, desto mehr Punkte erhält er.
-
-8. **Antwort-Feedback**  
-   Nach der Beantwortung einer Frage erhält der Spieler eine Rückmeldung darüber, ob seine Antwort richtig oder falsch war.
-
-9. **Automatischer Wechsel zur nächsten Frage**  
-   Sobald alle Spieler geantwortet haben oder das Zeitlimit abgelaufen ist, wird nach einer kurzen Übergangszeit automatisch die nächste Frage gestartet.
-
-10. **Begrenzte Anzahl an Fragen**  
-    Ein Quiz besteht aus maximal 7 Fragen.
-
-11. **Rangliste am Spielende**  
-    Nach Abschluss des Quiz wird eine Rangliste mit den Spielern und ihren erreichten Punkten angezeigt.
-
-12. **Verwaltung von Spielern**  
-    Das System verhindert, dass mehrere Spieler im gleichen Raum denselben Benutzernamen verwenden.
-
-13. **Fehlerbehandlung**  
-    Das System gibt Fehlermeldungen aus, wenn beispielsweise ein ungültiger Spielcode verwendet wird oder ein Benutzername bereits vergeben ist.
+1. **Raum erstellen:** Die Spielleitung (Host) eröffnet mit einem Klick einen Quiz-Raum mit zufälligem 6-stelligem Spielcode (z. B. `A1B2C3`).
+2. **Beitritt per Spielcode:** Mitspieler geben auf der Startseite den Code und ihren Spitznamen ein.
+3. **Beitritt per QR-Code:** Im Warteraum wird ein QR-Code angezeigt (am Server erzeugt), der automatisch die WLAN-Adresse des Computers enthält – so können Handys direkt beitreten.
+4. **Beitritt über mobiles Netz:** Optional kann eine Tunnel-URL (z. B. von `localtunnel`) eingetragen werden; der QR-Code wird dann auf diese Adresse umgestellt.
+5. **Prüfung des Spitznamens:** Leere Namen und doppelte Namen im selben Raum werden abgelehnt.
+6. **Maskottchen-Auswahl:** Spieler können ein Emoji-Maskottchen auswählen (derzeit nur in der Oberfläche).
+7. **Live-Warteraum:** Die Liste der Spieler aktualisiert sich in Echtzeit, sobald jemand beitritt oder geht.
+8. **Nur der Host startet:** Nur die Spielleitung sieht den Start-Button und darf das Quiz starten. Nach dem Start kann niemand mehr beitreten.
+9. **Fragerunde:** Pro Spiel werden 7 Multiple-Choice-Fragen mit je 4 Antworten gestellt, alle Spieler sehen die Frage gleichzeitig.
+10. **Countdown-Timer:** Jede Frage hat 15 Sekunden Zeit, der Timer läuft sichtbar herunter.
+11. **Punkte nach Geschwindigkeit:** Für eine richtige Antwort gibt es bis zu 1000 Punkte – je schneller, desto mehr.
+12. **Eine Antwort pro Frage:** Nach dem Klick werden die Buttons gesperrt; der Server verhindert doppelte oder ungültige Antworten.
+13. **Animiertes Meme-Feedback:** Nach jeder Antwort erscheint ein animiertes Meme – das Dab-Einhorn bei richtig, bei falsch ein zufälliges von drei Memes (Monster-Einhorn, Wolf im Regen, verpeiltes Einhorn).
+14. **Automatisches Weiterschalten:** Die Frage endet, sobald alle geantwortet haben oder die Zeit abgelaufen ist; nach 2,5 Sekunden kommt automatisch die nächste Frage.
+15. **Siegerehrung:** Am Ende zeigt ein Podest die Plätze 1 bis 3, darunter eine Rangliste aller Spieler mit Punkten.
+16. **Verbindungsabbruch:** Verlässt ein Spieler das Spiel, wird die Liste aktualisiert und das Spiel läuft weiter. Verlässt der Host das Spiel, wird der Raum geschlossen und alle werden informiert.
+17. **Aufräumen:** Räume werden 30 Sekunden nach Spielende automatisch gelöscht.
+18. **Fragen leicht erweiterbar:** Alle Fragen liegen in `quizData.json` und können ohne Programmierkenntnisse ergänzt werden.
